@@ -1,0 +1,34 @@
+{
+  "name": "bom-hierarchy-report",
+  "version": "1.0.0",
+  "dependencies": {
+    "@cap-js/sqlite": "^2.2.0",
+    "@sap/cds": "^9.8.1"
+  },
+  "scripts": {
+    "start": "cds run",
+    "watch-bomui": "cds watch --open bomui/webapp/index.html?sap-ui-xx-viewCache=false",
+    "watch-bomhierarchy": "cds watch --open bomhierarchy/webapp/index.html?sap-ui-xx-viewCache=false"
+  },
+  "cds": {
+    "requires": {
+      "db": {
+        "kind": "sqlite",
+        "model": "*",
+        "credentials": {
+          "database": "db.sqlite"
+        }
+      }
+    }
+  },
+  "features": {
+    "fiori_preview": true,
+    "assert_integrity": false
+  },
+  "devDependencies": {
+    "@sap/cds-dk": "^9.8.0"
+  },
+  "sapux": [
+    "app/bomhierarchy"
+  ]
+}

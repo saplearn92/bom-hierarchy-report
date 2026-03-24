@@ -1,0 +1,128 @@
+{
+  "_version": "1.65.0",
+  "sap.app": {
+    "id": "exa.gvc.BOMHierarchy",
+    "type": "application",
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "applicationVersion": { "version": "1.0.0" },
+    "dataSources": {
+      "mainService": {
+        "uri": "/odata/v4/bom/",
+        "type": "OData",
+        "settings": {
+          "odataVersion": "4.0"
+        }
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "fullWidth": true
+  },
+  "sap.fiori": {
+    "registrationIds": [],
+    "archeType": "analytical"
+  },
+  "sap.ui5": {
+    "flexEnabled": true,
+    "dependencies": {
+      "minUI5Version": "1.120.0",
+      "libs": {
+        "sap.m"          : {},
+        "sap.ui.core"    : {},
+        "sap.fe.templates": {},
+        "sap.ui.table"   : {}
+      }
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "exa.gvc.BOMHierarchy.i18n.i18n"
+        }
+      },
+      "": {
+        "dataSource": "mainService",
+        "preload": true,
+        "settings": {
+          "synchronizationMode": "None",
+          "operationMode"      : "Server",
+          "autoExpandSelect"   : true,
+          "earlyRequests"      : true
+        }
+      }
+    },
+    "routing": {
+      "routes": [
+        {
+          "pattern": ":?query:",
+          "name"   : "BOMHierarchyList",
+          "target" : "BOMHierarchyList"
+        },
+        {
+          "pattern": "BOMHierarchy({key}):?query:",
+          "name"   : "BOMHierarchyObjectPage",
+          "target" : "BOMHierarchyObjectPage"
+        }
+      ],
+      "targets": {
+        "BOMHierarchyList": {
+          "type": "Component",
+          "id"  : "BOMHierarchyList",
+          "name": "sap.fe.templates.ListReport",
+          "options": {
+            "settings": {
+              "entitySet": "BOMHierarchy",
+
+              "initialLoad": "Disabled",
+
+              "filterSettings": {
+                "hideFilterBar"  : false,
+                "initialLayout"  : "Expanded",
+                "liveMode"       : false
+              },
+
+              "variantManagement": "Page",
+
+              "controlConfiguration": {
+                "@com.sap.vocabularies.UI.v1.LineItem": {
+                  "tableSettings": {
+                    "condensedTableLayout": true,
+                    "smartVariantManagement": true,
+                    "type": "TreeTable",
+                    "hierarchyQualifier": "BOMHierarchy",
+                    "dataLoadSettings": {
+                      "loadDataOnAppLaunch": "always"
+                    }
+                  }
+                }
+              },
+
+              "navigation": {
+                "BOMHierarchy": {
+                  "detail": {
+                    "route": "BOMHierarchyObjectPage"
+                  }
+                }
+              },
+
+              "controllerName":
+                "exa.gvc.BOMHierarchy.ext.controller.ListReportExt"
+            }
+          }
+        },
+        "BOMHierarchyObjectPage": {
+          "type": "Component",
+          "id"  : "BOMHierarchyObjectPage",
+          "name": "sap.fe.templates.ObjectPage",
+          "options": {
+            "settings": {
+              "entitySet": "BOMHierarchy"
+            }
+          }
+        }
+      }
+    }
+  }
+}

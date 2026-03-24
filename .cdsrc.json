@@ -1,0 +1,16 @@
+{
+    "requires": {
+      "db": {
+        "kind": "sqlite",
+        "credentials": { "url": ":memory:" }
+      }
+    },
+    "features": {
+      "fiori_preview": true,
+      "assert_integrity": false
+    },
+    "i18n": {
+      "default_language": "en"
+    }
+  }
+  
